@@ -1,4 +1,4 @@
-export function formatMoney(num: number): string {
-    const pounds = num / 100
+export function formatMoney(pence: number): string {
+    const pounds = pence / 100
     return pounds.toLocaleString("en-GB", { style: "currency", currency: "GBP" })
 }

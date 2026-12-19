@@ -3,7 +3,7 @@ export const theme = {
         background: "#FFFFFF",
         text: "#000000",
         up: "#16A34A",
-        down: "#16A34A"
+        down: "#DC2626"
     },
     spacing: {
         sm: 8,
