@@ -1,4 +1,4 @@
-import { Share, Order } from "../types";
+import { Share, Order } from "@/types";
 
 function wait(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -20,48 +20,56 @@ const shares: Share[] = [
     ticker: "TSCO",
     name: "Tesco",
     pricePence: 481,
+    changePence: -11,
     description: "UK's biggest supermarket",
   },
   {
     ticker: "BP",
     name: "BP",
     pricePence: 522,
+    changePence: 7,
     description: "Oil and gas",
   },
   {
     ticker: "LLOY",
     name: "Lloyds Banking Group",
     pricePence: 113,
+    changePence: 1,
     description: "UK high-street bank",
   },
   {
     ticker: "RR",
     name: "Rolls-Royce Holdings",
     pricePence: 1337,
+    changePence: 23,
     description: "Aircraft engines and power",
   },
   {
     ticker: "AZN",
     name: "AstraZeneca",
     pricePence: 13506,
+    changePence: 124,
     description: "Pharmaceuticals",
   },
   {
     ticker: "VOD",
     name: "Vodafone",
     pricePence: 99,
+    changePence: -1,
     description: "Mobile and broadband",
   },
   {
     ticker: "SBRY",
     name: "Sainsbury's",
     pricePence: 296,
+    changePence: -7,
     description: "Supermarket",
   },
   {
     ticker: "BATS",
     name: "British American Tobacco",
     pricePence: 4591,
+    changePence: -116,
     description: "Tobacco and nicotine products",
   },
 ];

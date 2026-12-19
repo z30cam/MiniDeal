@@ -1,4 +1,4 @@
-import { formatMoney } from "./formatMoney";
+import { formatMoney } from "@/utils/formatMoney";
 
 test("formats a normal amount", () => {
   expect(formatMoney(123456)).toBe("£1,234.56");
