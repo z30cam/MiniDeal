@@ -31,12 +31,15 @@ export default function Index() {
   }
   return (
     <View style={styles.container}>
+
       <FlatList
         data={state.data}
         keyExtractor={(item) => item.ticker}
         renderItem={({ item }) => <ShareRow share={item} />}
         contentInsetAdjustmentBehavior="automatic"
-        ItemSeparatorComponent={() => <View style={{ height: 1, backgroundColor: "#eee" }} />}
+        ItemSeparatorComponent={() => (
+          <View style={{ height: 1, backgroundColor: "#eee" }} />
+        )}
         contentContainerStyle={{ padding: theme.spacing.md }}
         onRefresh={reload}
         refreshing={refreshing}
