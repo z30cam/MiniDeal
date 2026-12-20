@@ -2,6 +2,7 @@ export type Share = {
     ticker: string;
     name: string;
     pricePence: number;
+    changePence: number;
     description: string;
 };
 

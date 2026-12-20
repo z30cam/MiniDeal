@@ -8,6 +8,8 @@ export type AsyncState<T> =
 export function useAsync<T>(load: () => Promise<T>) {
   const [state, setState] = useState<AsyncState<T>>({ status: "loading" });
   const [reloadCount, setReloadCount] = useState(0);
+  const [refreshing, setRefreshing] = useState(false);
+
   const reload = () => {
     setReloadCount(reloadCount + 1);
   };
@@ -15,7 +17,10 @@ export function useAsync<T>(load: () => Promise<T>) {
   useEffect(() => {
     let cancelled = false;
     async function run() {
-      setState({status: "loading"})  
+      setState((prev) =>
+        prev.status === "success" ? prev : { status: "loading" },
+      );
+      setRefreshing(true);
       try {
         const data = await load();
         if (!cancelled) {
@@ -28,6 +33,10 @@ export function useAsync<T>(load: () => Promise<T>) {
             error: "Couldn't load, please try again.",
           });
         }
+      } finally {
+        if (!cancelled) {
+          setRefreshing(false);
+        }
       }
     }
     run();
@@ -36,5 +45,5 @@ export function useAsync<T>(load: () => Promise<T>) {
     };
   }, [reloadCount]);
 
-  return {state, reload};
+  return { state, reload, refreshing };
 }
